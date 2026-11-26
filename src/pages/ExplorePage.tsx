@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowUpRight, Plus, X } from 'lucide-react';
 import { InteractiveCursor } from '../components/InteractiveCursor';
+import { InteractiveMarquee } from '../components/InteractiveMarquee';
 import { ShowcaseVideo } from '../components/ShowcaseVideo';
 import { STUDIO_PROJECTS, type StudioProject } from '../data/projects';
 import { cn } from '../lib/utils';
@@ -16,12 +17,6 @@ const HERO_LINE_DATA = HERO_LINES.map((line, lineIndex) => ({
   offset: HERO_LINES.slice(0, lineIndex).reduce((sum, prev) => sum + prev.length, 0),
 }));
 const EDITORIAL_EASE = [0.16, 1, 0.3, 1] as const;
-
-const MARQUEE_RADIUS_CLASSES = [
-  'rounded-tl-[100px]',
-  'rounded-tr-[100px] rounded-bl-[40px]',
-  'rounded-[40px]',
-] as const;
 
 // Paste your Instagram profile URL here when ready
 const INSTAGRAM_URL = 'https://www.instagram.com/';
@@ -53,8 +48,6 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
-
-  const marqueeItems = [...STUDIO_PROJECTS, ...STUDIO_PROJECTS];
 
   return (
     <div className="relative min-h-screen bg-white text-black selection:bg-black selection:text-white">
@@ -187,28 +180,8 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
         </div>
       </section>
 
-      {/* Infinite Project Marquee */}
-      <section id="marquee" className="marquee-group w-full overflow-hidden py-10">
-        <div className="animate-editorial-marquee flex w-max gap-6 px-3">
-          {marqueeItems.map((project, index) => {
-            const radiusClass = MARQUEE_RADIUS_CLASSES[index % MARQUEE_RADIUS_CLASSES.length];
-            return (
-              <button
-                key={`${project.id}-${index}`}
-                type="button"
-                onClick={() => setSelectedProject(project)}
-                className={cn(
-                  'group relative aspect-[5/7] w-[250px] shrink-0 overflow-hidden border border-black/10 bg-neutral-900 text-left sm:w-[300px] md:w-[340px]',
-                  radiusClass,
-                )}
-              >
-                <ShowcaseVideo src={project.video} title={project.title} />
-                <span className="pointer-events-none absolute inset-0 bg-black/10 opacity-0 transition-opacity duration-[500ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100" />
-              </button>
-            );
-          })}
-        </div>
-      </section>
+      {/* Infinite Project Marquee (auto-scroll + manual left/right controls & drag) */}
+      <InteractiveMarquee projects={STUDIO_PROJECTS} onSelectProject={setSelectedProject} />
 
       {/* Centered Introductory Statement */}
       <motion.section
