@@ -1,0 +1,200 @@
+export interface StudioProject {
+  id: string;
+  title: string;
+  category: string;
+  year: string;
+  video: string;
+  summary: string;
+  deliverables: string;
+  runtime: string;
+}
+
+export const STUDIO_PROJECTS: StudioProject[] = [
+  {
+    id: 'nissan-gtr-r34',
+    title: 'Nissan GT-R R34',
+    category: 'Automotive Cut',
+    year: '2025',
+    video: '/videos/10-nissan-gtr-r34.mp4',
+    summary:
+      'High-intensity automotive edit paced around engine transients, speed ramps, and aggressive night grading.',
+    deliverables: 'Creative Edit, Sound Design, Color Grade',
+    runtime: 'Reel',
+  },
+  {
+    id: 'harsh-edits-reel-1',
+    title: "Harsh Edit's — Reel 01",
+    category: 'Signature Showreel',
+    year: '2025',
+    video: '/videos/13-harsh-edits-reel-1.mp4',
+    summary:
+      'Fast-cut montage showcasing rhythmic transitions, kinetic typography, and dynamic visual storytelling.',
+    deliverables: 'Direction, Fast-Cut Edit, Motion',
+    runtime: 'Reel',
+  },
+  {
+    id: 'sairox-motion-graphic',
+    title: 'Sairox — Kinetic Motion',
+    category: 'Motion Graphics',
+    year: '2025',
+    video: '/videos/05-sairox-motion-graphic.mp4',
+    summary:
+      'Precision motion graphics sequence combining crisp geometric choreography and seamless camera transitions.',
+    deliverables: '2D/3D Motion, Compositing, Look Dev',
+    runtime: 'Reel',
+  },
+  {
+    id: 'ai-1',
+    title: 'Synthetic Vision 01',
+    category: 'AI Creation',
+    year: '2025',
+    video: '/videos/07-ai-1.mp4',
+    summary:
+      'Generative AI cinema exploration merging surreal motion synthesis with editorial pacing and sound sync.',
+    deliverables: 'AI Visual Direction, Post-Production',
+    runtime: 'Reel',
+  },
+  {
+    id: 'bake-studio-reel-5',
+    title: 'Bake Studio — Reel 05',
+    category: 'Brand Reel',
+    year: '2025',
+    video: '/videos/01-bake-studio-reel-5.mp4',
+    summary:
+      'Commercial brand showcase built with tactile macro cuts, clean typography overlays, and warm filmic contrast.',
+    deliverables: 'Commercial Edit, Motion Titles',
+    runtime: 'Reel',
+  },
+  {
+    id: 'maan-sports-video',
+    title: 'Maan Sports — Promo',
+    category: 'Commercial Film',
+    year: '2025',
+    video: '/videos/02-maan-sports-video.mp4',
+    summary:
+      'Energetic athletic promo cut structured around explosive action beats and impact sound design.',
+    deliverables: 'Editorial Cut, Speed Ramping, Audio Mix',
+    runtime: 'Promo',
+  },
+  {
+    id: 'sairox-ai-generated',
+    title: 'Sairox — AI Concept',
+    category: 'AI Visuals',
+    year: '2025',
+    video: '/videos/11-sairox-ai-generated.mp4',
+    summary:
+      'Next-gen AI product storytelling blending synthetic cinematography with crisp brand motion.',
+    deliverables: 'AI Generation, Edit, Finishing',
+    runtime: 'Reel',
+  },
+  {
+    id: 'sairox-cooler-motion',
+    title: 'Sairox — Cooler 3D',
+    category: '3D Motion Graphics',
+    year: '2025',
+    video: '/videos/12-sairox-cooler-motion.mp4',
+    summary:
+      'Product-focused motion graphic highlight emphasizing lighting sweeps, clean framing, and bold pacing.',
+    deliverables: '3D Motion Graphics, Color Finishing',
+    runtime: 'Spot',
+  },
+  {
+    id: 'bake-studio-reel-1',
+    title: 'Bake Studio — Cut 01',
+    category: 'Social Reel',
+    year: '2025',
+    video: '/videos/03-bake-studio-reel-1.mp4',
+    summary:
+      'Hook-driven short-form brand edit crafted for immediate retention and visual polish.',
+    deliverables: 'Short-Form Edit, Pacing, Grade',
+    runtime: 'Reel',
+  },
+  {
+    id: 'bake-studio-reel-2',
+    title: 'Bake Studio — Cut 02',
+    category: 'Social Reel',
+    year: '2025',
+    video: '/videos/04-bake-studio-reel-2.mp4',
+    summary:
+      'Rhythmic visual campaign cut pairing snappy frame transitions with crisp detail shots.',
+    deliverables: 'Social Cut, Color, Sound Sync',
+    runtime: 'Reel',
+  },
+  {
+    id: 'alisha-feature',
+    title: 'Editorial Feature',
+    category: 'Creative Edit',
+    year: '2025',
+    video: '/videos/06-alisha-feature.mp4',
+    summary:
+      'Portrait-driven editorial cut balancing expressive pacing, clean framing, and atmospheric grading.',
+    deliverables: 'Creative Edit, DI Color',
+    runtime: 'Feature',
+  },
+  {
+    id: 'maan-sports-coming-soon',
+    title: 'Maan Sports — Teaser',
+    category: 'Teaser Campaign',
+    year: '2025',
+    video: '/videos/08-maan-sports-coming-soon.mp4',
+    summary:
+      'High-impact launch teaser using punchy title reveals, dramatic pauses, and kinetic cuts.',
+    deliverables: 'Teaser Edit, Kinetic Titles, Audio',
+    runtime: 'Teaser',
+  },
+  {
+    id: 'mvi-2906',
+    title: 'Cinema Sequence 2906',
+    category: 'Cinematic Film',
+    year: '2025',
+    video: '/videos/09-mvi-2906.mp4',
+    summary:
+      'Atmospheric cinematic sequence sculpted through natural motion flow and balanced tonal grading.',
+    deliverables: 'Cinema Edit, Color Grading',
+    runtime: 'Sequence',
+  },
+  {
+    id: 'kinetic-cut-14',
+    title: 'Kinetic Cut — 01',
+    category: 'Fast-Cut Edit',
+    year: '2025',
+    video: '/videos/14-kinetic-cut.mp4',
+    summary:
+      'Tight visual edit engineered for instant scroll-stopping motion and clean rhythmic transitions.',
+    deliverables: 'Fast-Cut Edit, Finishing',
+    runtime: 'Clip',
+  },
+  {
+    id: 'kinetic-cut-15',
+    title: 'Kinetic Cut — 02',
+    category: 'Fast-Cut Edit',
+    year: '2025',
+    video: '/videos/15-kinetic-cut.mp4',
+    summary:
+      'Concise high-tempo edit built around frame-accurate timing and visual contrast.',
+    deliverables: 'Creative Edit, Pacing',
+    runtime: 'Clip',
+  },
+  {
+    id: 'kinetic-cut-16',
+    title: 'Kinetic Cut — 03',
+    category: 'Motion & Edit',
+    year: '2025',
+    video: '/videos/16-kinetic-cut.mp4',
+    summary:
+      'Dynamic short-form piece uniting sleek motion design elements with rapid editorial pacing.',
+    deliverables: 'Edit, Motion Accents',
+    runtime: 'Clip',
+  },
+  {
+    id: 'kinetic-cut-17',
+    title: 'Kinetic Cut — 04',
+    category: 'Visual Reel',
+    year: '2025',
+    video: '/videos/17-kinetic-cut.mp4',
+    summary:
+      'Polished motion and editing showcase focused on flow, visual rhythm, and clean framing.',
+    deliverables: 'Visual Edit, Sound & Grade',
+    runtime: 'Clip',
+  },
+];
