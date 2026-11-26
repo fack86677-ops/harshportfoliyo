@@ -50,7 +50,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     year: '2025',
     video: '/videos/07-ai-1.mp4',
     summary:
-      'Generative AI cinema exploration merging surreal motion synthesis with editorial pacing and sound sync.',
+      'Vertical promo reel for Lexfino featuring a photorealistic AI spokesperson, animated service highlights, and polished editorial pacing.',
     deliverables: 'AI Visual Direction, Post-Production',
     runtime: 'Reel',
   },
