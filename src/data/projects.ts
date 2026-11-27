@@ -210,8 +210,8 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   {
     id: 'kinetic-cut-17',
     title: 'Kinetic Cut — 04',
-    category: 'Visual Reel',
-    group: 'Cinematic & Fast Cut',
+    category: 'AI Video',
+    group: 'AI Video',
     year: '2025',
     video: '/videos/17-kinetic-cut.mp4',
     summary:
