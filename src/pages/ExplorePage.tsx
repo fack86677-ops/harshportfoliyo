@@ -52,19 +52,19 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#050508] text-white selection:bg-white selection:text-black">
+    <div className="relative min-h-screen bg-white text-black selection:bg-black selection:text-white">
       <InteractiveCursor />
 
-      {/* Interactive Liquid Ether Fluid Background (replaces solid white background) */}
+      {/* Interactive Liquid Ether Simulation over crisp white canvas */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
         <LiquidEther
           colors={ETHER_COLORS}
-          mouseForce={22}
-          cursorSize={110}
+          mouseForce={25}
+          cursorSize={120}
           autoDemo
-          autoSpeed={0.55}
-          autoIntensity={2.4}
-          resolution={0.5}
+          autoSpeed={0.6}
+          autoIntensity={2.5}
+          resolution={0.6}
           BFECC
         />
       </div>
@@ -108,7 +108,7 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
       {/* Slide-Down Editorial Menu Overlay */}
       <div
         className={cn(
-          'fixed inset-0 z-40 flex flex-col justify-between bg-[#0A0A0A]/95 px-6 pb-10 pt-28 text-white backdrop-blur-md transition-all duration-[700ms] ease-[cubic-bezier(0.16,1,0.3,1)]',
+          'fixed inset-0 z-40 flex flex-col justify-between bg-[#0A0A0A] px-6 pb-10 pt-28 text-white transition-all duration-[700ms] ease-[cubic-bezier(0.16,1,0.3,1)]',
           menuOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0',
         )}
       >
@@ -159,7 +159,7 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
         <section className="flex min-h-[80vh] flex-col items-center justify-center px-6 pb-16 pt-28 text-center">
           <h1
             aria-label="Visual Cinema"
-            className="flex flex-col items-center text-[12vw] font-bold leading-[0.9] tracking-tighter text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]"
+            className="flex flex-col items-center text-[12vw] font-bold leading-[0.9] tracking-tighter text-black"
           >
             {HERO_LINE_DATA.map(({ line, offset }) => (
               <span key={line} aria-hidden="true" className="block">
@@ -191,7 +191,7 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
               initial={{ y: '100%' }}
               animate={{ y: '0%' }}
               transition={{ duration: 1, delay: 0.45, ease: EDITORIAL_EASE }}
-              className="max-w-2xl text-[24px] font-normal leading-[1.5] tracking-[-0.02em] text-zinc-300"
+              className="max-w-2xl text-[24px] font-normal leading-[1.5] tracking-[-0.02em] text-[#525252]"
             >
               Fast-cut video edits, cinematic films, AI creations, and motion graphics designed to capture attention.
             </motion.p>
@@ -215,7 +215,7 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
                 hidden: { y: '100%' },
                 visible: { y: '0%', transition: { duration: 1, ease: EDITORIAL_EASE } },
               }}
-              className="mb-6 font-mono text-[14px] uppercase tracking-[0.1em] text-zinc-400"
+              className="mb-6 font-mono text-[14px] uppercase tracking-[0.1em] text-[#525252]"
             >
               Studio Discipline
             </motion.p>
@@ -226,7 +226,7 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
                 hidden: { y: '100%' },
                 visible: { y: '0%', transition: { duration: 1, delay: 0.08, ease: EDITORIAL_EASE } },
               }}
-              className="text-2xl font-normal leading-[1.4] tracking-[-0.02em] text-white sm:text-4xl"
+              className="text-2xl font-normal leading-[1.4] tracking-[-0.02em] text-black sm:text-4xl"
             >
               Every cut carries rhythm. We craft kinetic commercial edits, generative visual worlds, and precision motion
               systems built for modern cinema.
@@ -236,11 +236,11 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
 
         {/* Two-Column Project Grid */}
         <section id="projects" className="mx-auto max-w-7xl px-6 pb-32">
-          <div className="mb-14 flex items-baseline justify-between border-b border-white/15 pb-6">
-            <h2 className="text-3xl font-bold leading-[0.9] tracking-[-0.05em] text-white sm:text-5xl">
+          <div className="mb-14 flex items-baseline justify-between border-b border-black/10 pb-6">
+            <h2 className="text-3xl font-bold leading-[0.9] tracking-[-0.05em] text-black sm:text-5xl">
               Selected Works
             </h2>
-            <span className="font-mono text-[14px] uppercase tracking-[0.1em] text-zinc-400">
+            <span className="font-mono text-[14px] uppercase tracking-[0.1em] text-[#525252]">
               01 — {String(STUDIO_PROJECTS.length).padStart(2, '0')}
             </span>
           </div>
@@ -253,21 +253,21 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
                 onClick={() => setSelectedProject(project)}
                 className="group block w-full text-left"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-white/15 bg-black/50">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-black/10 bg-neutral-900">
                   <ShowcaseVideo src={project.video} title={project.title} />
-                  <div className="pointer-events-none absolute inset-0 bg-black/15 opacity-0 transition-opacity duration-[500ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100" />
-                  <span className="pointer-events-none absolute right-5 top-5 inline-flex h-10 w-10 translate-y-2 items-center justify-center rounded-full border border-white/20 bg-white text-black opacity-0 transition-all duration-[500ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-hover:opacity-100">
+                  <div className="pointer-events-none absolute inset-0 bg-black/10 opacity-0 transition-opacity duration-[500ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100" />
+                  <span className="pointer-events-none absolute right-5 top-5 inline-flex h-10 w-10 translate-y-2 items-center justify-center rounded-full border border-black/10 bg-white text-black opacity-0 transition-all duration-[500ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-hover:opacity-100">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2 border-t border-white/15 pt-4">
-                  <h3 className="text-[24px] font-bold leading-[0.9] tracking-[-0.05em] text-white">
+                <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2 border-t border-black/10 pt-4">
+                  <h3 className="text-[24px] font-bold leading-[0.9] tracking-[-0.05em] text-black">
                     {project.title}
                   </h3>
-                  <div className="flex items-center gap-4 font-mono text-[14px] uppercase tracking-[0.1em] text-zinc-300">
+                  <div className="flex items-center gap-4 font-mono text-[14px] uppercase tracking-[0.1em] text-[#525252]">
                     <span>{project.category}</span>
-                    <span className="text-zinc-400">{project.year}</span>
+                    <span className="text-[#737373]">{project.year}</span>
                   </div>
                 </div>
               </button>
@@ -276,7 +276,7 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
         </section>
 
         {/* High-Contrast Dark Footer */}
-        <footer id="footer" className="border-t border-white/10 bg-[#0A0A0A]/85 px-6 pb-10 pt-24 text-white backdrop-blur-md">
+        <footer id="footer" className="bg-[#0A0A0A] px-6 pb-10 pt-24 text-white">
           <div className="mx-auto max-w-7xl">
             <div className="grid grid-cols-1 gap-12 md:grid-cols-4">
               <div className="md:col-span-2">
@@ -367,11 +367,11 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
           aria-modal="true"
           aria-label={selectedProject.title}
           onClick={() => setSelectedProject(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:p-6"
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="w-full max-w-3xl overflow-hidden rounded-xl border border-white/15 bg-[#0A0A0A] text-white"
+            className="w-full max-w-3xl overflow-hidden rounded-xl border border-black/10 bg-white text-black"
           >
             <div className="aspect-[16/9] w-full overflow-hidden bg-black">
               <video
@@ -388,10 +388,10 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
             <div className="p-6 sm:p-8">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <span className="font-mono text-[14px] uppercase tracking-[0.1em] text-zinc-400">
+                  <span className="font-mono text-[14px] uppercase tracking-[0.1em] text-[#525252]">
                     {selectedProject.category} • {selectedProject.year} • {selectedProject.runtime}
                   </span>
-                  <h3 className="mt-2 text-3xl font-bold leading-[0.9] tracking-[-0.05em] text-white">
+                  <h3 className="mt-2 text-3xl font-bold leading-[0.9] tracking-[-0.05em] text-black">
                     {selectedProject.title}
                   </h3>
                 </div>
@@ -399,19 +399,19 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
                   type="button"
                   aria-label="Close project details"
                   onClick={() => setSelectedProject(null)}
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-white transition-colors duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-white hover:text-black"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/10 transition-colors duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-black hover:text-white"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              <p className="mt-4 text-base font-normal leading-[1.5] tracking-[-0.02em] text-zinc-300">
+              <p className="mt-4 text-base font-normal leading-[1.5] tracking-[-0.02em] text-[#525252]">
                 {selectedProject.summary}
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4 font-mono text-[14px] uppercase tracking-[0.1em] text-[#737373]">
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-black/10 pt-4 font-mono text-[14px] uppercase tracking-[0.1em] text-[#737373]">
                 <span>Deliverables</span>
-                <span className="text-white">{selectedProject.deliverables}</span>
+                <span className="text-black">{selectedProject.deliverables}</span>
               </div>
             </div>
           </div>
