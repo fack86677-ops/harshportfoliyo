@@ -41,7 +41,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   },
   {
     id: 'sairox-motion-graphic',
-    title: 'Sairox — Kinetic Motion',
+    title: 'Motion Graphic Concept 01',
     category: 'Motion Graphic',
     group: 'Motion Graphic',
     year: '2025',
@@ -53,7 +53,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   },
   {
     id: 'sairox-cooler-motion',
-    title: 'Sairox — Cooler 3D',
+    title: 'Motion Graphic Concept 02',
     category: 'Motion Graphic',
     group: 'Motion Graphic',
     year: '2025',
@@ -101,7 +101,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   },
   {
     id: 'harsh-edits-reel-1',
-    title: "Harsh Edit's — Reel 01",
+    title: 'Motion Graphic Concept 03',
     category: 'Motion Graphic',
     group: 'Motion Graphic',
     year: '2025',
@@ -185,7 +185,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   },
   {
     id: 'kinetic-cut-14',
-    title: 'Kinetic Cut — 01',
+    title: 'Motion Graphic Concept 04',
     category: 'Motion Graphic',
     group: 'Motion Graphic',
     year: '2025',
@@ -197,7 +197,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   },
   {
     id: 'kinetic-cut-15',
-    title: 'Kinetic Cut — 02',
+    title: 'Motion Graphic Concept 05',
     category: 'Motion Graphic',
     group: 'Motion Graphic',
     year: '2025',
