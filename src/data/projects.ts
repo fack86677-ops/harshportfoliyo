@@ -138,8 +138,8 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   {
     id: 'bake-studio-reel-1',
     title: 'Bake Studio — Cut 01',
-    category: 'Social Reel',
-    group: 'Cinematic & Fast Cut',
+    category: 'Motion Graphic',
+    group: 'Motion Graphic',
     year: '2025',
     video: '/videos/03-bake-studio-reel-1.mp4',
     summary:
@@ -150,8 +150,8 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   {
     id: 'bake-studio-reel-2',
     title: 'Bake Studio — Cut 02',
-    category: 'Social Reel',
-    group: 'Cinematic & Fast Cut',
+    category: 'Motion Graphic',
+    group: 'Motion Graphic',
     year: '2025',
     video: '/videos/04-bake-studio-reel-2.mp4',
     summary:
@@ -174,8 +174,8 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   {
     id: 'mvi-2906',
     title: 'Cinema Sequence 2906',
-    category: 'Motion Graphic',
-    group: 'Motion Graphic',
+    category: 'Cinematic & Fast Cut',
+    group: 'Cinematic & Fast Cut',
     year: '2025',
     video: '/videos/09-mvi-2906.mp4',
     summary:
@@ -198,8 +198,8 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   {
     id: 'kinetic-cut-15',
     title: 'Kinetic Cut — 02',
-    category: 'Fast-Cut Edit',
-    group: 'Cinematic & Fast Cut',
+    category: 'AI Video',
+    group: 'AI Video',
     year: '2025',
     video: '/videos/15-kinetic-cut.mp4',
     summary:
