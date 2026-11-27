@@ -194,8 +194,8 @@ export function MagnificationDock({
           mouseX.set(Infinity);
         }}
         className={cn(
-          'pointer-events-auto flex w-fit gap-2.5 rounded-3xl border px-3.5 shadow-[0_14px_38px_rgba(0,0,0,0.12)] backdrop-blur-xl sm:gap-3 sm:px-4',
-          isTop ? 'items-start pt-2' : 'items-end pb-2',
+          'pointer-events-auto flex w-fit gap-1.5 rounded-3xl border px-2.5 shadow-[0_14px_38px_rgba(0,0,0,0.12)] backdrop-blur-xl sm:gap-3 sm:px-4',
+          isTop ? 'items-start pt-1.5 sm:pt-2' : 'items-end pb-1.5 sm:pb-2',
           variant === 'light'
             ? 'border-black/15 bg-white/85'
             : 'border-white/15 bg-black/60',

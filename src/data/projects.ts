@@ -1,7 +1,12 @@
+export type ProjectGroup = 'AI Video' | 'Motion Graphic' | 'Video Edit';
+
+export const PROJECT_GROUPS: ProjectGroup[] = ['AI Video', 'Motion Graphic', 'Video Edit'];
+
 export interface StudioProject {
   id: string;
   title: string;
   category: string;
+  group: ProjectGroup;
   year: string;
   video: string;
   summary: string;
@@ -11,9 +16,82 @@ export interface StudioProject {
 
 export const STUDIO_PROJECTS: StudioProject[] = [
   {
+    id: 'ai-1',
+    title: 'Synthetic Vision 01',
+    category: 'AI Video',
+    group: 'AI Video',
+    year: '2025',
+    video: '/videos/07-ai-1.mp4',
+    summary:
+      'Vertical promo reel for Lexfino featuring a photorealistic AI spokesperson, animated service highlights, and polished editorial pacing.',
+    deliverables: 'AI Visual Direction, Post-Production',
+    runtime: 'Reel',
+  },
+  {
+    id: 'sairox-ai-generated',
+    title: 'Sairox — AI Concept',
+    category: 'AI Video',
+    group: 'AI Video',
+    year: '2025',
+    video: '/videos/11-sairox-ai-generated.mp4',
+    summary:
+      'Next-gen AI product storytelling blending synthetic cinematography with crisp brand motion.',
+    deliverables: 'AI Generation, Edit, Finishing',
+    runtime: 'Reel',
+  },
+  {
+    id: 'sairox-motion-graphic',
+    title: 'Sairox — Kinetic Motion',
+    category: 'Motion Graphic',
+    group: 'Motion Graphic',
+    year: '2025',
+    video: '/videos/05-sairox-motion-graphic.mp4',
+    summary:
+      'Precision motion graphics sequence combining crisp geometric choreography and seamless camera transitions.',
+    deliverables: '2D/3D Motion, Compositing, Look Dev',
+    runtime: 'Reel',
+  },
+  {
+    id: 'sairox-cooler-motion',
+    title: 'Sairox — Cooler 3D',
+    category: 'Motion Graphic',
+    group: 'Motion Graphic',
+    year: '2025',
+    video: '/videos/12-sairox-cooler-motion.mp4',
+    summary:
+      'Product-focused motion graphic highlight emphasizing lighting sweeps, clean framing, and bold pacing.',
+    deliverables: '3D Motion Graphics, Color Finishing',
+    runtime: 'Spot',
+  },
+  {
+    id: 'maan-sports-coming-soon',
+    title: 'Maan Sports — Teaser',
+    category: 'Motion Graphic',
+    group: 'Motion Graphic',
+    year: '2025',
+    video: '/videos/08-maan-sports-coming-soon.mp4',
+    summary:
+      'High-impact launch teaser using punchy title reveals, dramatic pauses, and kinetic cuts.',
+    deliverables: 'Teaser Edit, Kinetic Titles, Audio',
+    runtime: 'Teaser',
+  },
+  {
+    id: 'kinetic-cut-16',
+    title: 'Kinetic Cut — 03',
+    category: 'Motion Graphic',
+    group: 'Motion Graphic',
+    year: '2025',
+    video: '/videos/16-kinetic-cut.mp4',
+    summary:
+      'Dynamic short-form piece uniting sleek motion design elements with rapid editorial pacing.',
+    deliverables: 'Edit, Motion Accents',
+    runtime: 'Clip',
+  },
+  {
     id: 'nissan-gtr-r34',
     title: 'Nissan GT-R R34',
     category: 'Automotive Cut',
+    group: 'Video Edit',
     year: '2025',
     video: '/videos/10-nissan-gtr-r34.mp4',
     summary:
@@ -25,6 +103,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     id: 'harsh-edits-reel-1',
     title: "Harsh Edit's — Reel 01",
     category: 'Signature Showreel',
+    group: 'Video Edit',
     year: '2025',
     video: '/videos/13-harsh-edits-reel-1.mp4',
     summary:
@@ -33,31 +112,10 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     runtime: 'Reel',
   },
   {
-    id: 'sairox-motion-graphic',
-    title: 'Sairox — Kinetic Motion',
-    category: 'Motion Graphics',
-    year: '2025',
-    video: '/videos/05-sairox-motion-graphic.mp4',
-    summary:
-      'Precision motion graphics sequence combining crisp geometric choreography and seamless camera transitions.',
-    deliverables: '2D/3D Motion, Compositing, Look Dev',
-    runtime: 'Reel',
-  },
-  {
-    id: 'ai-1',
-    title: 'Synthetic Vision 01',
-    category: 'AI Creation',
-    year: '2025',
-    video: '/videos/07-ai-1.mp4',
-    summary:
-      'Vertical promo reel for Lexfino featuring a photorealistic AI spokesperson, animated service highlights, and polished editorial pacing.',
-    deliverables: 'AI Visual Direction, Post-Production',
-    runtime: 'Reel',
-  },
-  {
     id: 'bake-studio-reel-5',
     title: 'Bake Studio — Reel 05',
     category: 'Brand Reel',
+    group: 'Video Edit',
     year: '2025',
     video: '/videos/01-bake-studio-reel-5.mp4',
     summary:
@@ -69,6 +127,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     id: 'maan-sports-video',
     title: 'Maan Sports — Promo',
     category: 'Commercial Film',
+    group: 'Video Edit',
     year: '2025',
     video: '/videos/02-maan-sports-video.mp4',
     summary:
@@ -77,31 +136,10 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     runtime: 'Promo',
   },
   {
-    id: 'sairox-ai-generated',
-    title: 'Sairox — AI Concept',
-    category: 'AI Visuals',
-    year: '2025',
-    video: '/videos/11-sairox-ai-generated.mp4',
-    summary:
-      'Next-gen AI product storytelling blending synthetic cinematography with crisp brand motion.',
-    deliverables: 'AI Generation, Edit, Finishing',
-    runtime: 'Reel',
-  },
-  {
-    id: 'sairox-cooler-motion',
-    title: 'Sairox — Cooler 3D',
-    category: '3D Motion Graphics',
-    year: '2025',
-    video: '/videos/12-sairox-cooler-motion.mp4',
-    summary:
-      'Product-focused motion graphic highlight emphasizing lighting sweeps, clean framing, and bold pacing.',
-    deliverables: '3D Motion Graphics, Color Finishing',
-    runtime: 'Spot',
-  },
-  {
     id: 'bake-studio-reel-1',
     title: 'Bake Studio — Cut 01',
     category: 'Social Reel',
+    group: 'Video Edit',
     year: '2025',
     video: '/videos/03-bake-studio-reel-1.mp4',
     summary:
@@ -113,6 +151,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     id: 'bake-studio-reel-2',
     title: 'Bake Studio — Cut 02',
     category: 'Social Reel',
+    group: 'Video Edit',
     year: '2025',
     video: '/videos/04-bake-studio-reel-2.mp4',
     summary:
@@ -124,6 +163,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     id: 'alisha-feature',
     title: 'Editorial Feature',
     category: 'Creative Edit',
+    group: 'Video Edit',
     year: '2025',
     video: '/videos/06-alisha-feature.mp4',
     summary:
@@ -132,20 +172,10 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     runtime: 'Feature',
   },
   {
-    id: 'maan-sports-coming-soon',
-    title: 'Maan Sports — Teaser',
-    category: 'Teaser Campaign',
-    year: '2025',
-    video: '/videos/08-maan-sports-coming-soon.mp4',
-    summary:
-      'High-impact launch teaser using punchy title reveals, dramatic pauses, and kinetic cuts.',
-    deliverables: 'Teaser Edit, Kinetic Titles, Audio',
-    runtime: 'Teaser',
-  },
-  {
     id: 'mvi-2906',
     title: 'Cinema Sequence 2906',
     category: 'Cinematic Film',
+    group: 'Video Edit',
     year: '2025',
     video: '/videos/09-mvi-2906.mp4',
     summary:
@@ -157,6 +187,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     id: 'kinetic-cut-14',
     title: 'Kinetic Cut — 01',
     category: 'Fast-Cut Edit',
+    group: 'Video Edit',
     year: '2025',
     video: '/videos/14-kinetic-cut.mp4',
     summary:
@@ -168,6 +199,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     id: 'kinetic-cut-15',
     title: 'Kinetic Cut — 02',
     category: 'Fast-Cut Edit',
+    group: 'Video Edit',
     year: '2025',
     video: '/videos/15-kinetic-cut.mp4',
     summary:
@@ -176,20 +208,10 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     runtime: 'Clip',
   },
   {
-    id: 'kinetic-cut-16',
-    title: 'Kinetic Cut — 03',
-    category: 'Motion & Edit',
-    year: '2025',
-    video: '/videos/16-kinetic-cut.mp4',
-    summary:
-      'Dynamic short-form piece uniting sleek motion design elements with rapid editorial pacing.',
-    deliverables: 'Edit, Motion Accents',
-    runtime: 'Clip',
-  },
-  {
     id: 'kinetic-cut-17',
     title: 'Kinetic Cut — 04',
     category: 'Visual Reel',
+    group: 'Video Edit',
     year: '2025',
     video: '/videos/17-kinetic-cut.mp4',
     summary:

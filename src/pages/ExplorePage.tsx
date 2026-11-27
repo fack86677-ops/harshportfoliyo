@@ -17,7 +17,12 @@ import { InteractiveMarquee } from '../components/InteractiveMarquee';
 import { LiquidEther } from '../components/LiquidEther';
 import { MagnificationDock, type DockItemData } from '../components/MagnificationDock';
 import { ShowcaseVideo } from '../components/ShowcaseVideo';
-import { STUDIO_PROJECTS, type StudioProject } from '../data/projects';
+import {
+  PROJECT_GROUPS,
+  STUDIO_PROJECTS,
+  type ProjectGroup,
+  type StudioProject,
+} from '../data/projects';
 import { cn } from '../lib/utils';
 
 interface ExplorePageProps {
@@ -44,12 +49,25 @@ const SKILLS = [
   { name: 'Photoshop', level: 'Mid Level' },
 ] as const;
 
+type FilterCategory = 'All' | ProjectGroup;
+const FILTER_OPTIONS: FilterCategory[] = ['All', ...PROJECT_GROUPS];
+
 export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<StudioProject | null>(null);
+  const [activeCategory, setActiveCategory] = useState<FilterCategory>('All');
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
   }, []);
 
   useEffect(() => {
@@ -70,37 +88,45 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
 
     return [
       {
-        icon: <Home className="h-[18px] w-[18px]" />,
+        icon: <Home className="h-[17px] w-[17px] sm:h-[18px] sm:w-[18px]" />,
         label: '3D Stage',
         onClick: onNavigateHome,
       },
       {
-        icon: <Film className="h-[18px] w-[18px]" />,
+        icon: <Film className="h-[17px] w-[17px] sm:h-[18px] sm:w-[18px]" />,
         label: 'Showreel',
         onClick: () => scrollToSection('marquee'),
       },
       {
-        icon: <LayoutGrid className="h-[18px] w-[18px]" />,
+        icon: <LayoutGrid className="h-[17px] w-[17px] sm:h-[18px] sm:w-[18px]" />,
         label: 'Works',
         onClick: () => scrollToSection('projects'),
       },
       {
-        icon: <Sparkles className="h-[18px] w-[18px]" />,
+        icon: <Sparkles className="h-[17px] w-[17px] sm:h-[18px] sm:w-[18px]" />,
         label: 'Skills',
         onClick: () => scrollToSection('footer'),
       },
       {
-        icon: <Camera className="h-[18px] w-[18px]" />,
+        icon: <Camera className="h-[17px] w-[17px] sm:h-[18px] sm:w-[18px]" />,
         label: 'Instagram',
         onClick: () => window.open(INSTAGRAM_URL, '_blank', 'noopener,noreferrer'),
       },
       {
-        icon: <MessageCircle className="h-[18px] w-[18px]" />,
+        icon: <MessageCircle className="h-[17px] w-[17px] sm:h-[18px] sm:w-[18px]" />,
         label: 'WhatsApp',
         onClick: () => window.open(WHATSAPP_URL, '_blank', 'noopener,noreferrer'),
       },
     ];
   }, [onNavigateHome]);
+
+  const sectionsToRender = useMemo(() => {
+    const groups = activeCategory === 'All' ? PROJECT_GROUPS : [activeCategory];
+    return groups.map((group) => ({
+      group,
+      items: STUDIO_PROJECTS.filter((project) => project.group === group),
+    }));
+  }, [activeCategory]);
 
   return (
     <div className="relative min-h-screen bg-white text-black selection:bg-black selection:text-white">
@@ -120,11 +146,11 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
         />
       </div>
 
-      {/* Top Difference-Blend Navigation Header (stays at page top while scrolling unless menu is open) */}
+      {/* Top Difference-Blend Navigation Header */}
       <header
         className={cn(
-          'pointer-events-none inset-x-0 top-0 z-50 p-6 mix-blend-difference',
-          menuOpen ? 'fixed' : 'absolute',
+          'pointer-events-none inset-x-0 top-0 z-50 px-5 pb-4 pt-20 mix-blend-difference md:p-6',
+          menuOpen ? 'fixed pt-6' : 'absolute',
         )}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between text-white">
@@ -134,7 +160,7 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
               setMenuOpen(false);
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="pointer-events-auto text-[24px] font-bold leading-none tracking-tighter"
+            className="pointer-events-auto text-[20px] font-bold leading-none tracking-tighter sm:text-[24px]"
           >
             Harsh Portfolio
           </button>
@@ -204,13 +230,29 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
         </div>
       </div>
 
+      {/* Fixed Top-Center macOS-Style Magnification Dock */}
+      {!menuOpen && !selectedProject && (
+        <div className="pointer-events-none fixed inset-x-0 top-3 z-30 flex justify-center px-3 md:top-4">
+          <MagnificationDock
+            items={dockItems}
+            variant="light"
+            position="top"
+            panelHeight={isMobile ? 48 : 60}
+            baseItemSize={isMobile ? 35 : 42}
+            magnification={isMobile ? 50 : 66}
+            dockHeight={isMobile ? 68 : 88}
+            distance={isMobile ? 130 : 180}
+          />
+        </div>
+      )}
+
       {/* Main Content Layer */}
       <div className="relative z-10">
         {/* Hero Section */}
-        <section className="flex min-h-[80vh] flex-col items-center justify-center px-6 pb-16 pt-28 text-center">
+        <section className="flex min-h-[75vh] flex-col items-center justify-center px-6 pb-12 pt-36 text-center md:min-h-[80vh] md:pb-16 md:pt-28">
           <h1
             aria-label="Visual Cinema"
-            className="flex flex-col items-center text-[12vw] font-bold leading-[0.9] tracking-tighter text-black"
+            className="flex flex-col items-center text-[13vw] font-bold leading-[0.9] tracking-tighter text-black md:text-[12vw]"
           >
             {HERO_LINE_DATA.map(({ line, offset }) => (
               <span key={line} aria-hidden="true" className="block">
@@ -237,12 +279,12 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
             ))}
           </h1>
 
-          <div className="mt-8 overflow-hidden">
+          <div className="mt-6 overflow-hidden sm:mt-8">
             <motion.p
               initial={{ y: '100%' }}
               animate={{ y: '0%' }}
               transition={{ duration: 1, delay: 0.45, ease: EDITORIAL_EASE }}
-              className="max-w-2xl text-[24px] font-normal leading-[1.5] tracking-[-0.02em] text-[#525252]"
+              className="max-w-2xl text-base font-normal leading-[1.5] tracking-[-0.02em] text-[#525252] sm:text-[24px]"
             >
               Fast-cut video edits, cinematic films, AI creations, and motion graphics designed to capture attention.
             </motion.p>
@@ -258,7 +300,7 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.15 }}
-          className="mx-auto max-w-4xl px-6 py-28 text-center md:py-40"
+          className="mx-auto max-w-4xl px-6 py-20 text-center md:py-36"
         >
           <div className="overflow-hidden">
             <motion.p
@@ -266,7 +308,7 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
                 hidden: { y: '100%' },
                 visible: { y: '0%', transition: { duration: 1, ease: EDITORIAL_EASE } },
               }}
-              className="mb-6 font-mono text-[14px] uppercase tracking-[0.1em] text-[#525252]"
+              className="mb-5 font-mono text-[12px] uppercase tracking-[0.1em] text-[#525252] sm:mb-6 sm:text-[14px]"
             >
               Studio Discipline
             </motion.p>
@@ -277,7 +319,7 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
                 hidden: { y: '100%' },
                 visible: { y: '0%', transition: { duration: 1, delay: 0.08, ease: EDITORIAL_EASE } },
               }}
-              className="text-2xl font-normal leading-[1.4] tracking-[-0.02em] text-black sm:text-4xl"
+              className="text-xl font-normal leading-[1.4] tracking-[-0.02em] text-black sm:text-4xl"
             >
               Every cut carries rhythm. We craft kinetic commercial edits, generative visual worlds, and precision motion
               systems built for modern cinema.
@@ -285,43 +327,94 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
           </div>
         </motion.section>
 
-        {/* Two-Column Project Grid */}
-        <section id="projects" className="mx-auto max-w-7xl px-6 pb-32">
-          <div className="mb-14 flex items-baseline justify-between border-b border-black/10 pb-6">
-            <h2 className="text-3xl font-bold leading-[0.9] tracking-[-0.05em] text-black sm:text-5xl">
-              Selected Works
-            </h2>
-            <span className="font-mono text-[14px] uppercase tracking-[0.1em] text-[#525252]">
-              01 — {String(STUDIO_PROJECTS.length).padStart(2, '0')}
-            </span>
+        {/* Categorized 3-Column Project Grid (phone & desktop) */}
+        <section id="projects" className="mx-auto max-w-7xl px-4 pb-28 sm:px-6 md:pb-32">
+          <div className="mb-10 flex flex-col gap-5 border-b border-black/10 pb-6 md:mb-14 md:flex-row md:items-end md:justify-between">
+            <div>
+              <h2 className="text-3xl font-bold leading-[0.9] tracking-[-0.05em] text-black sm:text-5xl">
+                Selected Works
+              </h2>
+              <p className="mt-2 font-mono text-[12px] uppercase tracking-[0.1em] text-[#525252] sm:text-[14px]">
+                01 — {String(STUDIO_PROJECTS.length).padStart(2, '0')} • Categorized Reels
+              </p>
+            </div>
+
+            {/* Category Filter Tabs */}
+            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by category">
+              {FILTER_OPTIONS.map((option) => {
+                const count =
+                  option === 'All'
+                    ? STUDIO_PROJECTS.length
+                    : STUDIO_PROJECTS.filter((p) => p.group === option).length;
+                const isActive = activeCategory === option;
+                return (
+                  <button
+                    key={option}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveCategory(option)}
+                    className={cn(
+                      'rounded-full border px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] transition-all duration-[500ms] ease-[cubic-bezier(0.16,1,0.3,1)] sm:px-4 sm:py-2 sm:text-[13px]',
+                      isActive
+                        ? 'border-black bg-black text-white'
+                        : 'border-black/15 bg-white/75 text-black backdrop-blur-sm hover:border-black',
+                    )}
+                  >
+                    {option} ({count})
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2">
-            {STUDIO_PROJECTS.map((project) => (
-              <button
-                key={project.id}
-                type="button"
-                onClick={() => setSelectedProject(project)}
-                className="group block w-full text-left"
-              >
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-black/10 bg-neutral-900">
-                  <ShowcaseVideo src={project.video} title={project.title} />
-                  <div className="pointer-events-none absolute inset-0 bg-black/10 opacity-0 transition-opacity duration-[500ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100" />
-                  <span className="pointer-events-none absolute right-5 top-5 inline-flex h-10 w-10 translate-y-2 items-center justify-center rounded-full border border-black/10 bg-white text-black opacity-0 transition-all duration-[500ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-hover:opacity-100">
-                    <ArrowUpRight className="h-4 w-4" />
+          <div className="space-y-14 sm:space-y-20">
+            {sectionsToRender.map(({ group, items }, groupIndex) => (
+              <div key={group}>
+                <div className="mb-5 flex items-baseline justify-between border-b border-black/10 pb-3 sm:mb-8 sm:pb-4">
+                  <div className="flex items-baseline gap-3">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#737373] sm:text-[14px]">
+                      0{groupIndex + 1}
+                    </span>
+                    <h3 className="text-xl font-bold leading-[0.9] tracking-[-0.04em] text-black sm:text-3xl">
+                      {group}
+                    </h3>
+                  </div>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#525252] sm:text-[14px]">
+                    {String(items.length).padStart(2, '0')} Clips
                   </span>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2 border-t border-black/10 pt-4">
-                  <h3 className="text-[24px] font-bold leading-[0.9] tracking-[-0.05em] text-black">
-                    {project.title}
-                  </h3>
-                  <div className="flex items-center gap-4 font-mono text-[14px] uppercase tracking-[0.1em] text-[#525252]">
-                    <span>{project.category}</span>
-                    <span className="text-[#737373]">{project.year}</span>
-                  </div>
+                {/* Always 3 videos per row on mobile and desktop */}
+                <div className="grid grid-cols-3 gap-2.5 sm:gap-5 lg:gap-8">
+                  {items.map((project) => (
+                    <button
+                      key={project.id}
+                      type="button"
+                      onClick={() => setSelectedProject(project)}
+                      className="group block w-full text-left"
+                    >
+                      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-md border border-black/10 bg-neutral-900 sm:rounded-lg">
+                        <ShowcaseVideo src={project.video} title={project.title} />
+                        <div className="pointer-events-none absolute inset-0 bg-black/10 opacity-0 transition-opacity duration-[500ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100" />
+                        <span className="pointer-events-none absolute right-3 top-3 hidden h-9 w-9 translate-y-2 items-center justify-center rounded-full border border-black/10 bg-white text-black opacity-0 transition-all duration-[500ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-hover:opacity-100 sm:inline-flex">
+                          <ArrowUpRight className="h-4 w-4" />
+                        </span>
+                      </div>
+
+                      <div className="mt-2 border-t border-black/10 pt-2 sm:mt-4 sm:pt-3.5">
+                        <h4 className="truncate text-[11px] font-bold leading-tight tracking-[-0.02em] text-black sm:text-lg lg:text-[22px]">
+                          {project.title}
+                        </h4>
+                        <div className="mt-0.5 flex items-center justify-between gap-2 font-mono text-[8px] uppercase tracking-[0.06em] text-[#525252] sm:mt-1.5 sm:text-[11px] lg:text-[13px]">
+                          <span className="truncate">{project.category}</span>
+                          <span className="hidden shrink-0 text-[#737373] sm:inline">{project.year}</span>
+                        </div>
+                      </div>
+                    </button>
+                  ))}
                 </div>
-              </button>
+              </div>
             ))}
           </div>
         </section>
@@ -410,22 +503,6 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
           </div>
         </footer>
       </div>
-
-      {/* Fixed Top-Center macOS-Style Magnification Dock */}
-      {!menuOpen && !selectedProject && (
-        <div className="pointer-events-none fixed inset-x-0 top-16 z-30 flex justify-center px-4 md:top-4">
-          <MagnificationDock
-            items={dockItems}
-            variant="light"
-            position="top"
-            panelHeight={60}
-            baseItemSize={42}
-            magnification={66}
-            dockHeight={88}
-            distance={180}
-          />
-        </div>
-      )}
 
       {/* Project Lightbox Modal */}
       {selectedProject && (
