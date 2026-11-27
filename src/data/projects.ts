@@ -112,18 +112,6 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     runtime: 'Reel',
   },
   {
-    id: 'bake-studio-reel-5',
-    title: 'Bake Studio — Reel 05',
-    category: 'Brand Reel',
-    group: 'Cinematic & Fast Cut',
-    year: '2025',
-    video: '/videos/01-bake-studio-reel-5.mp4',
-    summary:
-      'Commercial brand showcase built with tactile macro cuts, clean typography overlays, and warm filmic contrast.',
-    deliverables: 'Commercial Edit, Motion Titles',
-    runtime: 'Reel',
-  },
-  {
     id: 'maan-sports-video',
     title: 'Maan Sports — Promo',
     category: 'Commercial Film',
@@ -182,6 +170,18 @@ export const STUDIO_PROJECTS: StudioProject[] = [
       'Atmospheric cinematic sequence sculpted through natural motion flow and balanced tonal grading.',
     deliverables: 'Cinema Edit, Color Grading',
     runtime: 'Sequence',
+  },
+  {
+    id: 'bake-studio-reel-5',
+    title: 'Bake Studio — Reel 05',
+    category: 'Brand Reel',
+    group: 'Cinematic & Fast Cut',
+    year: '2025',
+    video: '/videos/01-bake-studio-reel-5.mp4',
+    summary:
+      'Commercial brand showcase built with tactile macro cuts, clean typography overlays, and warm filmic contrast.',
+    deliverables: 'Commercial Edit, Motion Titles',
+    runtime: 'Reel',
   },
   {
     id: 'kinetic-cut-14',
