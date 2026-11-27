@@ -65,7 +65,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   },
   {
     id: 'maan-sports-coming-soon',
-    title: 'Maan Sports — Teaser',
+    title: 'Reel 01',
     category: 'Teaser Campaign',
     group: 'Cinematic & Fast Cut',
     year: '2025',
@@ -89,7 +89,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   },
   {
     id: 'nissan-gtr-r34',
-    title: 'Nissan GT-R R34',
+    title: 'Reel 02',
     category: 'Automotive Cut',
     group: 'Cinematic & Fast Cut',
     year: '2025',
@@ -113,7 +113,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   },
   {
     id: 'maan-sports-video',
-    title: 'Maan Sports — Promo',
+    title: 'Reel 03',
     category: 'Commercial Film',
     group: 'Cinematic & Fast Cut',
     year: '2025',
@@ -125,7 +125,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   },
   {
     id: 'bake-studio-reel-1',
-    title: 'Bake Studio — Cut 01',
+    title: 'Reel 04',
     category: 'Social Reel',
     group: 'Cinematic & Fast Cut',
     year: '2025',
@@ -137,7 +137,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   },
   {
     id: 'bake-studio-reel-2',
-    title: 'Bake Studio — Cut 02',
+    title: 'Reel 05',
     category: 'Social Reel',
     group: 'Cinematic & Fast Cut',
     year: '2025',
@@ -149,7 +149,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   },
   {
     id: 'alisha-feature',
-    title: 'Editorial Feature',
+    title: 'Reel 06',
     category: 'Creative Edit',
     group: 'Cinematic & Fast Cut',
     year: '2025',
@@ -161,7 +161,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   },
   {
     id: 'mvi-2906',
-    title: 'Cinema Sequence 2906',
+    title: 'Reel 07',
     category: 'Cinematic Film',
     group: 'Cinematic & Fast Cut',
     year: '2025',
@@ -173,7 +173,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   },
   {
     id: 'bake-studio-reel-5',
-    title: 'Bake Studio — Reel 05',
+    title: 'Reel 08',
     category: 'Brand Reel',
     group: 'Cinematic & Fast Cut',
     year: '2025',
