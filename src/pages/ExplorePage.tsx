@@ -369,22 +369,12 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
           </div>
 
           <div className="space-y-14 sm:space-y-20">
-            {sectionsToRender.map(({ group, items }) => {
-              const sectionNumber = PROJECT_GROUPS.indexOf(group) + 1;
-              return (
+            {sectionsToRender.map(({ group, items }) => (
               <div key={group}>
-                <div className="mb-5 flex items-center justify-between gap-3 rounded-2xl border border-black/10 bg-white/80 px-4 py-3 shadow-[0_8px_24px_rgba(0,0,0,0.04)] backdrop-blur-md sm:mb-8 sm:px-6 sm:py-4">
-                  <div className="flex items-center gap-3 sm:gap-4">
-                    <span className="inline-flex items-center justify-center rounded-full bg-black px-2.5 py-1 font-mono text-[11px] font-medium tracking-[0.08em] text-white sm:px-3 sm:text-xs">
-                      0{sectionNumber}
-                    </span>
-                    <h3 className="font-display text-lg font-bold uppercase leading-none tracking-[-0.03em] text-black sm:text-3xl">
-                      {group}
-                    </h3>
-                  </div>
-                  <span className="shrink-0 rounded-full border border-black/15 bg-black/5 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-black sm:text-xs">
-                    {String(items.length).padStart(2, '0')} Clips
-                  </span>
+                <div className="mb-5 flex items-center rounded-2xl border border-black/10 bg-white/80 px-4 py-3 shadow-[0_8px_24px_rgba(0,0,0,0.04)] backdrop-blur-md sm:mb-8 sm:px-6 sm:py-4">
+                  <h3 className="text-xl font-bold uppercase leading-[0.9] tracking-tighter text-black sm:text-3xl">
+                    {group}
+                  </h3>
                 </div>
 
                 {/* Always 3 videos per row on mobile and desktop */}
@@ -416,8 +406,7 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
                   ))}
                 </div>
               </div>
-              );
-            })}
+            ))}
           </div>
         </section>
 
