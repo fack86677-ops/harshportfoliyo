@@ -406,9 +406,8 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
                         <h4 className="truncate text-[11px] font-bold leading-tight tracking-[-0.02em] text-black sm:text-lg lg:text-[22px]">
                           {project.title}
                         </h4>
-                        <div className="mt-0.5 flex items-center justify-between gap-2 font-mono text-[8px] uppercase tracking-[0.06em] text-[#525252] sm:mt-1.5 sm:text-[11px] lg:text-[13px]">
+                        <div className="mt-0.5 flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.06em] text-[#525252] sm:mt-1.5 sm:text-[11px] lg:text-[13px]">
                           <span className="truncate">{project.category}</span>
-                          <span className="hidden shrink-0 text-[#737373] sm:inline">{project.year}</span>
                         </div>
                       </div>
                     </button>
