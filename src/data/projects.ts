@@ -78,13 +78,13 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   {
     id: 'kinetic-cut-16',
     title: 'Kinetic Cut — 03',
-    category: 'Motion Graphic',
-    group: 'Motion Graphic',
+    category: 'AI Video',
+    group: 'AI Video',
     year: '2025',
     video: '/videos/16-kinetic-cut.mp4',
     summary:
-      'Dynamic short-form piece uniting sleek motion design elements with rapid editorial pacing.',
-    deliverables: 'Edit, Motion Accents',
+      'AI-generated 3D character reel combining expressive visual storytelling with smooth motion pacing.',
+    deliverables: 'AI Video, Motion & Edit',
     runtime: 'Clip',
   },
   {
