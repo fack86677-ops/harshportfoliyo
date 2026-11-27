@@ -174,8 +174,8 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   {
     id: 'mvi-2906',
     title: 'Cinema Sequence 2906',
-    category: 'Motion Graphic',
-    group: 'Motion Graphic',
+    category: 'Cinematic Film',
+    group: 'Cinematic & Fast Cut',
     year: '2025',
     video: '/videos/09-mvi-2906.mp4',
     summary:
