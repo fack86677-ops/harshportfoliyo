@@ -17,7 +17,7 @@ export interface StudioProject {
 export const STUDIO_PROJECTS: StudioProject[] = [
   {
     id: 'ai-1',
-    title: 'Synthetic Vision 01',
+    title: 'AI Reel Concept 01',
     category: 'AI Video',
     group: 'AI Video',
     year: '2025',
@@ -29,7 +29,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   },
   {
     id: 'sairox-ai-generated',
-    title: 'Sairox — AI Concept',
+    title: 'AI Reel Concept 02',
     category: 'AI Video',
     group: 'AI Video',
     year: '2025',
@@ -77,7 +77,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   },
   {
     id: 'kinetic-cut-16',
-    title: 'Kinetic Cut — 03',
+    title: 'AI Reel Concept 03',
     category: 'AI Video',
     group: 'AI Video',
     year: '2025',
@@ -209,7 +209,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   },
   {
     id: 'kinetic-cut-17',
-    title: 'Kinetic Cut — 04',
+    title: 'AI Reel Concept 04',
     category: 'AI Video',
     group: 'AI Video',
     year: '2025',
