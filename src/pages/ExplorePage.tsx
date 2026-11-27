@@ -524,7 +524,7 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <span className="font-mono text-[14px] uppercase tracking-[0.1em] text-[#525252]">
-                    {selectedProject.category} • {selectedProject.year} • {selectedProject.runtime}
+                    {selectedProject.category}
                   </span>
                   <h3 className="mt-2 text-3xl font-bold leading-[0.9] tracking-[-0.05em] text-black">
                     {selectedProject.title}
