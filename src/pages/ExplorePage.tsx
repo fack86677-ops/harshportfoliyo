@@ -1,9 +1,21 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowUpRight, Plus, X } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Camera,
+  Film,
+  Home,
+  LayoutGrid,
+  MessageCircle,
+  Plus,
+  Sparkles,
+  X,
+} from 'lucide-react';
 import { InteractiveCursor } from '../components/InteractiveCursor';
 import { InteractiveMarquee } from '../components/InteractiveMarquee';
 import { LiquidEther } from '../components/LiquidEther';
+import { MagnificationDock, type DockItemData } from '../components/MagnificationDock';
 import { ShowcaseVideo } from '../components/ShowcaseVideo';
 import { STUDIO_PROJECTS, type StudioProject } from '../data/projects';
 import { cn } from '../lib/utils';
@@ -50,6 +62,45 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
+
+  const dockItems = useMemo<DockItemData[]>(() => {
+    const scrollToSection = (id: string) => {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    };
+
+    return [
+      {
+        icon: <Home className="h-[18px] w-[18px]" />,
+        label: '3D Stage',
+        onClick: onNavigateHome,
+      },
+      {
+        icon: <Film className="h-[18px] w-[18px]" />,
+        label: 'Showreel',
+        onClick: () => scrollToSection('marquee'),
+      },
+      {
+        icon: <LayoutGrid className="h-[18px] w-[18px]" />,
+        label: 'Works',
+        onClick: () => scrollToSection('projects'),
+      },
+      {
+        icon: <Sparkles className="h-[18px] w-[18px]" />,
+        label: 'Skills',
+        onClick: () => scrollToSection('footer'),
+      },
+      {
+        icon: <Camera className="h-[18px] w-[18px]" />,
+        label: 'Instagram',
+        onClick: () => window.open(INSTAGRAM_URL, '_blank', 'noopener,noreferrer'),
+      },
+      {
+        icon: <MessageCircle className="h-[18px] w-[18px]" />,
+        label: 'WhatsApp',
+        onClick: () => window.open(WHATSAPP_URL, '_blank', 'noopener,noreferrer'),
+      },
+    ];
+  }, [onNavigateHome]);
 
   return (
     <div className="relative min-h-screen bg-white text-black selection:bg-black selection:text-white">
@@ -276,7 +327,7 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
         </section>
 
         {/* High-Contrast Dark Footer */}
-        <footer id="footer" className="bg-[#0A0A0A] px-6 pb-10 pt-24 text-white">
+        <footer id="footer" className="bg-[#0A0A0A] px-6 pb-28 pt-24 text-white">
           <div className="mx-auto max-w-7xl">
             <div className="grid grid-cols-1 gap-12 md:grid-cols-4">
               <div className="md:col-span-2">
@@ -359,6 +410,21 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
           </div>
         </footer>
       </div>
+
+      {/* Floating macOS-Style Magnification Dock */}
+      {!menuOpen && !selectedProject && (
+        <div className="pointer-events-none fixed inset-x-0 bottom-5 z-30 flex justify-center px-4">
+          <MagnificationDock
+            items={dockItems}
+            variant="light"
+            panelHeight={60}
+            baseItemSize={42}
+            magnification={66}
+            dockHeight={88}
+            distance={180}
+          />
+        </div>
+      )}
 
       {/* Project Lightbox Modal */}
       {selectedProject && (
