@@ -230,9 +230,9 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
         </div>
       </div>
 
-      {/* Fixed Top-Center macOS-Style Magnification Dock */}
+      {/* Top-Center macOS-Style Magnification Dock (stays at top on scroll) */}
       {!menuOpen && !selectedProject && (
-        <div className="pointer-events-none fixed inset-x-0 top-3 z-30 flex justify-center px-3 md:top-4">
+        <div className="pointer-events-none absolute inset-x-0 top-3 z-30 flex justify-center px-3 md:top-4">
           <MagnificationDock
             items={dockItems}
             variant="light"
