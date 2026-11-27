@@ -102,8 +102,8 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   {
     id: 'harsh-edits-reel-1',
     title: "Harsh Edit's — Reel 01",
-    category: 'Signature Showreel',
-    group: 'Video Edit',
+    category: 'Motion Graphic',
+    group: 'Motion Graphic',
     year: '2025',
     video: '/videos/13-harsh-edits-reel-1.mp4',
     summary:
@@ -174,8 +174,8 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   {
     id: 'mvi-2906',
     title: 'Cinema Sequence 2906',
-    category: 'Cinematic Film',
-    group: 'Video Edit',
+    category: 'Motion Graphic',
+    group: 'Motion Graphic',
     year: '2025',
     video: '/videos/09-mvi-2906.mp4',
     summary:
@@ -186,8 +186,8 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   {
     id: 'kinetic-cut-14',
     title: 'Kinetic Cut — 01',
-    category: 'Fast-Cut Edit',
-    group: 'Video Edit',
+    category: 'Motion Graphic',
+    group: 'Motion Graphic',
     year: '2025',
     video: '/videos/14-kinetic-cut.mp4',
     summary:
