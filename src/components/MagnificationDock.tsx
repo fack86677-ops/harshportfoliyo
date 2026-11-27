@@ -21,6 +21,7 @@ export type DockProps = {
   items: DockItemData[];
   className?: string;
   variant?: 'light' | 'dark';
+  position?: 'top' | 'bottom';
   distance?: number;
   panelHeight?: number;
   baseItemSize?: number;
@@ -32,6 +33,7 @@ export type DockProps = {
 type DockItemProps = {
   item: DockItemData;
   variant: 'light' | 'dark';
+  position: 'top' | 'bottom';
   mouseX: MotionValue<number>;
   spring: SpringOptions;
   distance: number;
@@ -43,10 +45,12 @@ function DockLabel({
   children,
   isHovered,
   variant,
+  position,
 }: {
   children: ReactNode;
   isHovered: MotionValue<number>;
   variant: 'light' | 'dark';
+  position: 'top' | 'bottom';
 }) {
   const [isVisible, setIsVisible] = useState(false);
 
@@ -57,16 +61,19 @@ function DockLabel({
     return () => unsubscribe();
   }, [isHovered]);
 
+  const isTop = position === 'top';
+
   return (
     <AnimatePresence>
       {isVisible && (
         <motion.div
           initial={{ opacity: 0, y: 0 }}
-          animate={{ opacity: 1, y: -10 }}
+          animate={{ opacity: 1, y: isTop ? 10 : -10 }}
           exit={{ opacity: 0, y: 0 }}
           transition={{ duration: 0.2 }}
           className={cn(
-            'pointer-events-none absolute -top-9 left-1/2 w-fit whitespace-pre rounded-md border px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.08em] shadow-md',
+            'pointer-events-none absolute left-1/2 w-fit whitespace-pre rounded-md border px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.08em] shadow-md',
+            isTop ? '-bottom-9' : '-top-9',
             variant === 'light'
               ? 'border-black/15 bg-black text-white'
               : 'border-white/15 bg-zinc-950 text-white',
@@ -84,6 +91,7 @@ function DockLabel({
 function DockItem({
   item,
   variant,
+  position,
   mouseX,
   spring,
   distance,
@@ -137,7 +145,7 @@ function DockItem({
       aria-label={typeof item.label === 'string' ? item.label : undefined}
     >
       <div className="flex items-center justify-center">{item.icon}</div>
-      <DockLabel isHovered={isHovered} variant={variant}>
+      <DockLabel isHovered={isHovered} variant={variant} position={position}>
         {item.label}
       </DockLabel>
     </motion.div>
@@ -149,6 +157,7 @@ export function MagnificationDock({
   items,
   className = '',
   variant = 'light',
+  position = 'bottom',
   spring = { mass: 0.1, stiffness: 150, damping: 12 },
   magnification = 70,
   distance = 200,
@@ -165,11 +174,15 @@ export function MagnificationDock({
   );
   const heightRow = useTransform(isHovered, [0, 1], [panelHeight, maxHeight]);
   const height = useSpring(heightRow, spring);
+  const isTop = position === 'top';
 
   return (
     <motion.div
       style={{ height, scrollbarWidth: 'none' }}
-      className="pointer-events-none flex max-w-full items-end justify-center"
+      className={cn(
+        'pointer-events-none flex max-w-full justify-center',
+        isTop ? 'items-start' : 'items-end',
+      )}
     >
       <motion.div
         onMouseMove={({ clientX }) => {
@@ -181,9 +194,10 @@ export function MagnificationDock({
           mouseX.set(Infinity);
         }}
         className={cn(
-          'pointer-events-auto flex w-fit items-end gap-2.5 rounded-3xl border px-3.5 pb-2 shadow-[0_14px_38px_rgba(0,0,0,0.12)] backdrop-blur-xl sm:gap-3 sm:px-4',
+          'pointer-events-auto flex w-fit gap-2.5 rounded-3xl border px-3.5 shadow-[0_14px_38px_rgba(0,0,0,0.12)] backdrop-blur-xl sm:gap-3 sm:px-4',
+          isTop ? 'items-start pt-2' : 'items-end pb-2',
           variant === 'light'
-            ? 'border-black/15 bg-white/80'
+            ? 'border-black/15 bg-white/85'
             : 'border-white/15 bg-black/60',
           className,
         )}
@@ -196,6 +210,7 @@ export function MagnificationDock({
             key={typeof item.label === 'string' ? item.label : index}
             item={item}
             variant={variant}
+            position={position}
             mouseX={mouseX}
             spring={spring}
             distance={distance}

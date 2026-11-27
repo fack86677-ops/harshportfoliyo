@@ -327,7 +327,7 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
         </section>
 
         {/* High-Contrast Dark Footer */}
-        <footer id="footer" className="bg-[#0A0A0A] px-6 pb-28 pt-24 text-white">
+        <footer id="footer" className="bg-[#0A0A0A] px-6 pb-10 pt-24 text-white">
           <div className="mx-auto max-w-7xl">
             <div className="grid grid-cols-1 gap-12 md:grid-cols-4">
               <div className="md:col-span-2">
@@ -411,12 +411,13 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
         </footer>
       </div>
 
-      {/* Floating macOS-Style Magnification Dock */}
+      {/* Fixed Top-Center macOS-Style Magnification Dock */}
       {!menuOpen && !selectedProject && (
-        <div className="pointer-events-none fixed inset-x-0 bottom-5 z-30 flex justify-center px-4">
+        <div className="pointer-events-none fixed inset-x-0 top-16 z-30 flex justify-center px-4 md:top-4">
           <MagnificationDock
             items={dockItems}
             variant="light"
+            position="top"
             panelHeight={60}
             baseItemSize={42}
             magnification={66}
