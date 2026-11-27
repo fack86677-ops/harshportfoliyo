@@ -209,7 +209,7 @@ export function InteractiveMarquee({ projects, onSelectProject }: InteractiveMar
               onSelectProject(project);
             }}
             className={cn(
-              'group relative aspect-[5/7] w-[250px] shrink-0 overflow-hidden border border-black/10 bg-neutral-900 text-left sm:w-[300px] md:w-[340px]',
+              'group relative aspect-[5/7] w-[250px] shrink-0 overflow-hidden border border-white/15 bg-black/50 text-left sm:w-[300px] md:w-[340px]',
               radiusClass,
             )}
           >
@@ -236,7 +236,7 @@ export function InteractiveMarquee({ projects, onSelectProject }: InteractiveMar
     >
       {/* Manual Left / Right Controls */}
       <div className="mx-auto mb-6 flex max-w-7xl items-center justify-between px-6">
-        <span className="font-mono text-[14px] uppercase tracking-[0.1em] text-[#525252]">
+        <span className="font-mono text-[14px] uppercase tracking-[0.1em] text-zinc-400">
           Showreel Strip • Drag or Arrow
         </span>
         <div className="flex items-center gap-2">
@@ -244,7 +244,7 @@ export function InteractiveMarquee({ projects, onSelectProject }: InteractiveMar
             type="button"
             aria-label="Scroll reels left"
             onClick={() => stepBy(-1)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/15 bg-white text-black transition-all duration-[500ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-black hover:bg-black hover:text-white"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition-all duration-[500ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-white hover:bg-white hover:text-black"
           >
             <ArrowLeft className="h-4 w-4" />
           </button>
@@ -252,7 +252,7 @@ export function InteractiveMarquee({ projects, onSelectProject }: InteractiveMar
             type="button"
             aria-label="Scroll reels right"
             onClick={() => stepBy(1)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/15 bg-white text-black transition-all duration-[500ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-black hover:bg-black hover:text-white"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition-all duration-[500ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-white hover:bg-white hover:text-black"
           >
             <ArrowRight className="h-4 w-4" />
           </button>
