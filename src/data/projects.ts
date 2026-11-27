@@ -1,6 +1,6 @@
-export type ProjectGroup = 'AI Video' | 'Motion Graphic' | 'Video Edit';
+export type ProjectGroup = 'AI Video' | 'Motion Graphic' | 'Cinematic & Fast Cut';
 
-export const PROJECT_GROUPS: ProjectGroup[] = ['AI Video', 'Motion Graphic', 'Video Edit'];
+export const PROJECT_GROUPS: ProjectGroup[] = ['AI Video', 'Motion Graphic', 'Cinematic & Fast Cut'];
 
 export interface StudioProject {
   id: string;
@@ -91,7 +91,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     id: 'nissan-gtr-r34',
     title: 'Nissan GT-R R34',
     category: 'Automotive Cut',
-    group: 'Video Edit',
+    group: 'Cinematic & Fast Cut',
     year: '2025',
     video: '/videos/10-nissan-gtr-r34.mp4',
     summary:
@@ -115,7 +115,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     id: 'bake-studio-reel-5',
     title: 'Bake Studio — Reel 05',
     category: 'Brand Reel',
-    group: 'Video Edit',
+    group: 'Cinematic & Fast Cut',
     year: '2025',
     video: '/videos/01-bake-studio-reel-5.mp4',
     summary:
@@ -127,7 +127,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     id: 'maan-sports-video',
     title: 'Maan Sports — Promo',
     category: 'Commercial Film',
-    group: 'Video Edit',
+    group: 'Cinematic & Fast Cut',
     year: '2025',
     video: '/videos/02-maan-sports-video.mp4',
     summary:
@@ -139,7 +139,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     id: 'bake-studio-reel-1',
     title: 'Bake Studio — Cut 01',
     category: 'Social Reel',
-    group: 'Video Edit',
+    group: 'Cinematic & Fast Cut',
     year: '2025',
     video: '/videos/03-bake-studio-reel-1.mp4',
     summary:
@@ -151,7 +151,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     id: 'bake-studio-reel-2',
     title: 'Bake Studio — Cut 02',
     category: 'Social Reel',
-    group: 'Video Edit',
+    group: 'Cinematic & Fast Cut',
     year: '2025',
     video: '/videos/04-bake-studio-reel-2.mp4',
     summary:
@@ -163,7 +163,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     id: 'alisha-feature',
     title: 'Editorial Feature',
     category: 'Creative Edit',
-    group: 'Video Edit',
+    group: 'Cinematic & Fast Cut',
     year: '2025',
     video: '/videos/06-alisha-feature.mp4',
     summary:
@@ -199,7 +199,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     id: 'kinetic-cut-15',
     title: 'Kinetic Cut — 02',
     category: 'Fast-Cut Edit',
-    group: 'Video Edit',
+    group: 'Cinematic & Fast Cut',
     year: '2025',
     video: '/videos/15-kinetic-cut.mp4',
     summary:
@@ -211,7 +211,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     id: 'kinetic-cut-17',
     title: 'Kinetic Cut — 04',
     category: 'Visual Reel',
-    group: 'Video Edit',
+    group: 'Cinematic & Fast Cut',
     year: '2025',
     video: '/videos/17-kinetic-cut.mp4',
     summary:
