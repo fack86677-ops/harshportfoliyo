@@ -543,11 +543,6 @@ export function ExplorePage({ onNavigateHome }: ExplorePageProps) {
               <p className="mt-4 text-base font-normal leading-[1.5] tracking-[-0.02em] text-[#525252]">
                 {selectedProject.summary}
               </p>
-
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-black/10 pt-4 font-mono text-[14px] uppercase tracking-[0.1em] text-[#737373]">
-                <span>Deliverables</span>
-                <span className="text-black">{selectedProject.deliverables}</span>
-              </div>
             </div>
           </div>
         </div>
