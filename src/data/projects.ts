@@ -66,8 +66,8 @@ export const STUDIO_PROJECTS: StudioProject[] = [
   {
     id: 'maan-sports-coming-soon',
     title: 'Maan Sports — Teaser',
-    category: 'Motion Graphic',
-    group: 'Motion Graphic',
+    category: 'Teaser Campaign',
+    group: 'Cinematic & Fast Cut',
     year: '2025',
     video: '/videos/08-maan-sports-coming-soon.mp4',
     summary:
